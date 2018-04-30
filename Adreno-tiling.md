@@ -2,7 +2,7 @@ Like many of the embedded/SoC gpu's, adreno is a tiling based architecture.  How
 
 Most tilers render small (32x32 and/or 64x64) tiles, with the hw somehow sorting geometry per tile.  Usually non-visible surfaces for a given tile are ignored.  (IMG/sgx does per-pixel hidden surface removal, unlike the others which are per primitive.  The value of this for general use is debatable.)
 
-Adreno, on the other hand, has a (relatively) large in-core (GMEM) or on-chip (OCMEM) tile buffer of anywhere from 256KB to 1MB.  The buffer being rendered is divided into "tiles" or "bins" for which the color buffer(s) and (if enabled) depth/stencil buffers can fit within the tile buffer.  The driver is completely responsible for per tile/bin drawing, as well as restore (moving data from system memory to GMEM) and resolve (moving from GMEM to system memory).
+Adreno, on the other hand, has a (relatively) large in-core (GMEM) or on-chip (OCMEM) tile buffer of anywhere from 128KB to 1MB.  The buffer being rendered is divided into "tiles" or "bins" for which the color buffer(s) and (if enabled) depth/stencil buffers can fit within the tile buffer.  The driver is completely responsible for per tile/bin drawing, as well as restore (moving data from system memory to GMEM) and resolve (moving from GMEM to system memory).
 
 * note that it seems that the resolve step can be used for multi-sample resolve by doing multiple passes.
 
